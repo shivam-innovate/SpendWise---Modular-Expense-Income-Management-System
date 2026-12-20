@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - SpendWise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Page Specific CSS -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card fade-in-slide">
+            <div class="auth-header">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <h2>SpendWise</h2>
+                <p>Expense & Income Management System</p>
+            </div>
+
+            <div class="auth-tabs">
+                <a href="login.html" class="auth-tab active text-center">Log In</a>
+                <a href="signup.html" class="auth-tab text-center">Sign Up</a>
+            </div>
+
+            <form id="standaloneLoginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+
+                <div class="form-group text-right" style="margin-top: -6px; margin-bottom: 14px;">
+                    <a href="#" id="openForgotBtn" class="text-secondary" style="font-size: 0.8rem; text-decoration: none;"><i class="fa-solid fa-key"></i> Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-right-to-bracket"></i> Log In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    
+    <div id="forgotPasswordModal" class="modal-backdrop hidden">
+        <div class="modal-content fade-in-slide">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-key"></i> Reset Your Password</h3>
+                <button class="modal-close" id="closeForgotModalBtn">&times;</button>
+            </div>
+            
+            <form id="forgotPasswordForm">
+                <p class="text-secondary mb-16" style="font-size: 0.85rem;">
+                    Enter your registered email address below. We will issue a secure password reset token for your account.
+                </p>
+                <div class="form-group">
+                    <label for="forgotEmail"><i class="fa-solid fa-envelope"></i> Registered Email</label>
+                    <input type="email" id="forgotEmail" placeholder="name@example.com" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelForgotModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Reset Token</button>
+                </div>
+            </form>
+
+            <form id="resetPasswordForm" class="hidden">
+                <p class="text-secondary mb-16" style="font-size: 0.85rem;">
+                    Paste or verify your reset token and enter your new password below.
+                </p>
+                <div class="form-group">
+                    <label for="resetPasswordToken"><i class="fa-solid fa-shield-halved"></i> Reset Token</label>
+                    <input type="text" id="resetPasswordToken" placeholder="Reset token" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPasswordInput"><i class="fa-solid fa-lock"></i> New Password</label>
+                    <input type="password" id="newPasswordInput" placeholder="Minimum 6 characters" minlength="6" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success"><i class="fa-solid fa-check"></i> Reset Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+   
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            const form = document.getElementById('standaloneLoginForm');
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    await handleLogin(
+                        document.getElementById('loginEmail').value.trim(),
+                        document.getElementById('loginPassword').value
+                    );
+                    if (window.state.token) {
+                        window.location.href = 'index.html#dashboard';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

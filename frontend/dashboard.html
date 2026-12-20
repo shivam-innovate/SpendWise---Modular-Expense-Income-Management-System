@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dashboard - SpendWise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+    <div id="toastContainer" class="toast-container"></div>
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-title">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>SpendWise</span>
+                </div>
+                <button id="closeSidebarMobileBtn" class="btn-icon mobile-only" title="Close Sidebar">&times;</button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="nav-item active"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+                <a href="expenses.html" class="nav-item"><i class="fa-solid fa-receipt"></i><span>Expenses</span></a>
+                <a href="income.html" class="nav-item"><i class="fa-solid fa-money-bill-trend-up"></i><span>Income</span></a>
+                <a href="categories.html" class="nav-item"><i class="fa-solid fa-tags"></i><span>Categories</span></a>
+                <a href="budgets.html" class="nav-item"><i class="fa-solid fa-bullseye"></i><span>Budgets</span></a>
+                <a href="reports.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>Reports & Export</span></a>
+                <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-chip">
+                    <div class="avatar" id="sidebarAvatar">D</div>
+                    <div class="user-chip-info">
+                        <span class="user-chip-name" id="sidebarUserName">User Profile</span>
+                        <span class="user-chip-role">Personal Account</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="mobileMenuBtn" class="btn-icon mobile-only" title="Toggle Sidebar"><i class="fa-solid fa-bars"></i></button>
+                    <h2>Dashboard Overview</h2>
+                </div>
+
+                <div class="nav-search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="navSearchInput" placeholder="Search expenses...">
+                </div>
+
+                <div class="header-right">
+                    <div class="notif-wrapper">
+                        <button id="notifBellBtn" class="theme-toggle" title="Budget Alerts">
+                            <i class="fa-solid fa-bell"></i>
+                            <span id="notifBadge" class="notif-badge hidden">0</span>
+                        </button>
+                        <div id="notifDropdown" class="notif-dropdown hidden">
+                            <div class="notif-header"><strong>Budget Alerts</strong></div>
+                            <div id="notifList" class="notif-list"><p class="text-secondary p-12">No budget alerts right now.</p></div>
+                        </div>
+                    </div>
+
+                    <button id="themeToggleBtn" class="theme-toggle" title="Toggle Light/Dark Mode">
+                        <i id="themeIcon" class="fa-solid fa-moon"></i>
+                    </button>
+                    <button id="headerLogoutBtn" class="btn btn-outline btn-sm hide-mobile">Logout</button>
+                </div>
+            </header>
+
+            <main class="page-content">
+              
+                <div id="dashBanner" class="dash-banner stagger-item stagger-1">
+                    <div class="banner-content">
+                        <h2 id="welcomeHeading">Welcome back! 👋</h2>
+                        <p>Here is your financial summary and monthly budget overview</p>
+                    </div>
+                </div>
+
+               
+                <div class="kpi-grid mt-20">
+                    <div class="kpi-card stagger-item stagger-1">
+                        <div class="kpi-icon icon-success"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                        <div class="kpi-details">
+                            <span class="kpi-title">Total Income</span>
+                            <h3 class="kpi-value text-success" id="kpiMonthlyIncome">₹0.00</h3>
+                            <span class="kpi-subtext" id="kpiOverallIncomeText">Overall: ₹0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card stagger-item stagger-2">
+                        <div class="kpi-icon icon-primary"><i class="fa-solid fa-calendar-check"></i></div>
+                        <div class="kpi-details">
+                            <span class="kpi-title">Spent This Month</span>
+                            <h3 class="kpi-value" id="kpiMonthlySpend">₹0.00</h3>
+                            <span class="kpi-subtext" id="kpiOverallSpendText">Overall: ₹0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card stagger-item stagger-3">
+                        <div class="kpi-icon icon-info"><i class="fa-solid fa-receipt"></i></div>
+                        <div class="kpi-details">
+                            <span class="kpi-title">Total Transactions</span>
+                            <h3 class="kpi-value" id="kpiTotalRecords">0</h3>
+                            <span class="kpi-subtext">Logged entries</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="quick-stats-grid mt-20">
+                    <div class="quick-stat-card stagger-item stagger-1">
+                        <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+                        <div>
+                            <span class="stat-label">Top Expense Category</span>
+                            <strong id="quickTopCategory">-</strong>
+                            <span class="stat-sub" id="quickTopCategoryAmt">₹0.00 total</span>
+                        </div>
+                    </div>
+
+                    <div class="quick-stat-card stagger-item stagger-2">
+                        <div class="stat-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div>
+                            <span class="stat-label">Highest Single Expense</span>
+                            <strong id="quickHighestExpAmt">₹0.00</strong>
+                            <span class="stat-sub" id="quickHighestExpNote">-</span>
+                        </div>
+                    </div>
+
+                    <div class="quick-stat-card stagger-item stagger-3">
+                        <div class="stat-icon"><i class="fa-solid fa-chart-line-up"></i></div>
+                        <div>
+                            <span class="stat-label">Avg Daily Spend</span>
+                            <strong id="quickAvgDaily">₹0.00 / day</strong>
+                            <span class="stat-sub">Current month rate</span>
+                        </div>
+                    </div>
+                </div>
+
+              
+                <div class="charts-grid mt-20">
+                    <div class="chart-card stagger-item stagger-1">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-chart-pie"></i> Category Breakdown</h3>
+                            <div class="tab-toggle-sm">
+                                <button id="chartCategoryToggleExpense" class="tab-toggle-btn active">Expenses</button>
+                                <button id="chartCategoryToggleIncome" class="tab-toggle-btn">Income</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="dashCategoryPieChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card stagger-item stagger-2">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-chart-simple"></i> Monthly Trend (Income vs Expense)</h3>
+                            <span class="badge">Last 6 Months</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="dashMonthlyBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-card mt-20 stagger-item stagger-3">
+                    <div class="section-header">
+                        <div>
+                            <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity</h2>
+                            <p class="section-sub">Latest logged expenses & income entries</p>
+                        </div>
+                        <a href="expenses.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-right"></i> View All Expenses</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type & Mode</th>
+                                    <th>Category</th>
+                                    <th>Description</th>
+                                    <th class="text-right">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashRecentTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/expenses.js"></script>
+    <script src="js/income.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/budgets.js"></script>
+    <script src="js/reports.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            initTheme();
+            setupEventListeners();
+            if (typeof setup3DParallax === 'function') setup3DParallax();
+            await ensureAuthenticated();
+            await loadDashboard();
+        });
+    </script>
+</body>
+</html>

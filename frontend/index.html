@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SpendWise - Expense & Income Management System</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+    
+    <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+    
+    <div id="toastContainer" class="toast-container"></div>
+
+    
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    
+    <div id="authView" class="auth-wrapper">
+        <div class="auth-card fade-in-slide">
+            <div class="auth-header">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <h2>SpendWise</h2>
+                <p>Expense & Income Management System</p>
+            </div>
+
+            
+            <div class="auth-tabs">
+                <button id="tabLoginBtn" class="auth-tab active">Log In</button>
+                <button id="tabSignupBtn" class="auth-tab">Sign Up</button>
+            </div>
+
+            
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+
+                <div class="form-group text-right" style="margin-top: -6px; margin-bottom: 14px;">
+                    <a href="#" id="openForgotBtn" class="text-secondary" style="font-size: 0.8rem; text-decoration: none;"><i class="fa-solid fa-key"></i> Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-right-to-bracket"></i> Log In
+                </button>
+            </form>
+
+            
+            <form id="signupForm" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="signupName"><i class="fa-solid fa-user"></i> Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="Enter Email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="signupPassword" placeholder="Minimum 6 characters" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-user-plus"></i> Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <div id="dashboardView" class="app-layout hidden">
+
+       
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-title">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>SpendWise</span>
+                </div>
+                <button id="closeSidebarMobileBtn" class="btn-icon mobile-only" title="Close Sidebar">&times;</button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#expenses" class="nav-item" data-page="expenses">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Expenses</span>
+                </a>
+                <a href="#income" class="nav-item" data-page="income">
+                    <i class="fa-solid fa-money-bill-trend-up"></i>
+                    <span>Income</span>
+                </a>
+                <a href="#categories" class="nav-item" data-page="categories">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="#budgets" class="nav-item" data-page="budgets">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Budgets</span>
+                </a>
+                <a href="#reports" class="nav-item" data-page="reports">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Reports & Export</span>
+                </a>
+                <a href="#settings" class="nav-item" data-page="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-chip">
+                    <div class="avatar" id="sidebarAvatar">D</div>
+                    <div class="user-chip-info">
+                        <span class="user-chip-name" id="sidebarUserName">User Profile</span>
+                        <span class="user-chip-role">Personal Account</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    
+        <div class="main-wrapper">
+
+            
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="mobileMenuBtn" class="btn-icon mobile-only" title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h2 id="currentPageTitle">Dashboard</h2>
+                </div>
+
+                
+                <div class="nav-search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="navSearchInput" placeholder="Search expenses & notes...">
+                </div>
+
+                <div class="header-right">
+                    
+                    <div class="notif-wrapper">
+                        <button id="notifBellBtn" class="theme-toggle" title="Budget Alerts">
+                            <i class="fa-solid fa-bell"></i>
+                            <span id="notifBadge" class="notif-badge hidden">0</span>
+                        </button>
+                        <div id="notifDropdown" class="notif-dropdown hidden">
+                            <div class="notif-header">
+                                <strong>Budget Alerts</strong>
+                            </div>
+                            <div id="notifList" class="notif-list">
+                                <p class="text-secondary p-12">No budget alerts right now.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <button id="themeToggleBtn" class="theme-toggle" title="Toggle Light/Dark Mode">
+                        <i id="themeIcon" class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <button id="headerLogoutBtn" class="btn btn-outline btn-sm hide-mobile" title="Log Out">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+            </header>
+
+            
+            <main class="page-content">
+
+                
+                <section id="pageDashboard" class="page-view fade-in-slide">
+                    <div id="dashBanner" class="dash-banner stagger-item stagger-1">
+                        <div class="banner-content">
+                            <h2 id="welcomeHeading">Welcome back! 👋</h2>
+                            <p>Here is your financial summary and monthly budget overview</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid mt-20">
+                        <div class="kpi-card stagger-item stagger-1">
+                            <div class="kpi-icon icon-success"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                            <div class="kpi-details">
+                                <span class="kpi-title">Total Income</span>
+                                <h3 class="kpi-value text-success" id="kpiMonthlyIncome">₹0.00</h3>
+                                <span class="kpi-subtext" id="kpiOverallIncomeText">Overall: ₹0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card stagger-item stagger-2">
+                            <div class="kpi-icon icon-primary"><i class="fa-solid fa-calendar-check"></i></div>
+                            <div class="kpi-details">
+                                <span class="kpi-title">Spent This Month</span>
+                                <h3 class="kpi-value" id="kpiMonthlySpend">₹0.00</h3>
+                                <span class="kpi-subtext" id="kpiOverallSpendText">Overall: ₹0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card stagger-item stagger-3">
+                            <div class="kpi-icon icon-info"><i class="fa-solid fa-receipt"></i></div>
+                            <div class="kpi-details">
+                                <span class="kpi-title">Total Transactions</span>
+                                <h3 class="kpi-value" id="kpiTotalRecords">0</h3>
+                                <span class="kpi-subtext">Logged entries</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-stats-grid mt-20">
+                        <div class="quick-stat-card stagger-item stagger-1">
+                            <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+                            <div>
+                                <span class="stat-label">Top Expense Category</span>
+                                <strong id="quickTopCategory">-</strong>
+                                <span class="stat-sub" id="quickTopCategoryAmt">₹0.00 total</span>
+                            </div>
+                        </div>
+
+                        <div class="quick-stat-card stagger-item stagger-2">
+                            <div class="stat-icon"><i class="fa-solid fa-bolt"></i></div>
+                            <div>
+                                <span class="stat-label">Highest Single Expense</span>
+                                <strong id="quickHighestExpAmt">₹0.00</strong>
+                                <span class="stat-sub" id="quickHighestExpNote">-</span>
+                            </div>
+                        </div>
+
+                        <div class="quick-stat-card stagger-item stagger-3">
+                            <div class="stat-icon"><i class="fa-solid fa-chart-line-up"></i></div>
+                            <div>
+                                <span class="stat-label">Avg Daily Spend</span>
+                                <strong id="quickAvgDaily">₹0.00 / day</strong>
+                                <span class="stat-sub">Current month rate</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid mt-20">
+                        <div class="chart-card stagger-item stagger-1">
+                            <div class="chart-header">
+                                <h3><i class="fa-solid fa-chart-pie"></i> Category Breakdown</h3>
+                                <div class="tab-toggle-sm">
+                                    <button id="chartCategoryToggleExpense" class="tab-toggle-btn active">Expenses</button>
+                                    <button id="chartCategoryToggleIncome" class="tab-toggle-btn">Income</button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="dashCategoryPieChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card stagger-item stagger-2">
+                            <div class="chart-header">
+                                <h3><i class="fa-solid fa-chart-simple"></i> Monthly Trend (Income vs Expense)</h3>
+                                <span class="badge">Last 6 Months</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="dashMonthlyBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card mt-20 stagger-item stagger-3">
+                        <div class="section-header">
+                            <div>
+                                <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity</h2>
+                                <p class="section-sub">Latest 5 logged expenses & income entries</p>
+                            </div>
+                            <a href="#expenses" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-right"></i> View All Records</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Type & Mode</th>
+                                        <th>Category</th>
+                                        <th>Description</th>
+                                        <th class="text-right">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashRecentTableBody">
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+
+                
+                <section id="pageExpenses" class="page-view hidden fade-in-slide">
+                    <div class="section-card">
+                        <div class="filter-box">
+                            <div class="filter-row">
+                                <div class="filter-group flex-2">
+                                    <label><i class="fa-solid fa-magnifying-glass"></i> Search</label>
+                                    <input type="text" id="expSearchInput" placeholder="Search expenses by description or tag...">
+                                </div>
+                                <div class="filter-group">
+                                    <label><i class="fa-solid fa-tags"></i> Category</label>
+                                    <select id="expCategoryFilter" class="form-select">
+                                        <option value="All">All Categories</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label><i class="fa-solid fa-hashtag"></i> Tag Filter</label>
+                                    <input type="text" id="expTagFilter" placeholder="e.g. urgent, reimbursable">
+                                </div>
+                                <div class="filter-group">
+                                    <label><i class="fa-solid fa-calendar"></i> Start Date</label>
+                                    <input type="date" id="expStartDate">
+                                </div>
+                                <div class="filter-group">
+                                    <label><i class="fa-solid fa-calendar"></i> End Date</label>
+                                    <input type="date" id="expEndDate">
+                                </div>
+                            </div>
+                            <div class="filter-actions">
+                                <button id="resetFiltersBtn" class="btn btn-outline btn-sm">
+                                    <i class="fa-solid fa-rotate-left"></i> Clear Filters
+                                </button>
+                                <button id="openAddExpenseModalBtn" class="btn btn-primary">
+                                    <i class="fa-solid fa-plus"></i> Add New Expense
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive mt-16">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Payment Mode</th>
+                                        <th>Category</th>
+                                        <th>Description & Tags</th>
+                                        <th class="text-right">Amount</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="expensesTableBody">
+                                    
+                                </tbody>
+                            </table>
+                            <div id="noExpensesMessage" class="empty-state hidden">
+                                <i class="fa-solid fa-box-open"></i>
+                                <p>No expense records match your filter criteria.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+  
+                <section id="pageIncome" class="page-view hidden fade-in-slide">
+                    <div class="section-card">
+                        <div class="filter-box">
+                            <div class="filter-row">
+                                <div class="filter-group flex-2">
+                                    <label><i class="fa-solid fa-magnifying-glass"></i> Search</label>
+                                    <input type="text" id="incSearchInput" placeholder="Search income source or notes...">
+                                </div>
+                                <div class="filter-group">
+                                    <label><i class="fa-solid fa-sack-dollar"></i> Category</label>
+                                    <select id="incCategoryFilter" class="form-select">
+                                        <option value="All">All Income Categories</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label><i class="fa-solid fa-hashtag"></i> Tag Filter</label>
+                                    <input type="text" id="incTagFilter" placeholder="e.g. salary, bonus">
+                                </div>
+                                <div class="filter-group">
+                                    <label><i class="fa-solid fa-calendar"></i> Start Date</label>
+                                    <input type="date" id="incStartDate">
+                                </div>
+                                <div class="filter-group">
+                                    <label><i class="fa-solid fa-calendar"></i> End Date</label>
+                                    <input type="date" id="incEndDate">
+                                </div>
+                            </div>
+                            <div class="filter-actions">
+                                <button id="resetIncFiltersBtn" class="btn btn-outline btn-sm">
+                                    <i class="fa-solid fa-rotate-left"></i> Clear Filters
+                                </button>
+                                <button id="openAddIncomeModalBtn" class="btn btn-success">
+                                    <i class="fa-solid fa-plus"></i> Add New Income
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive mt-16">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Payment Mode</th>
+                                        <th>Category</th>
+                                        <th>Source / Note</th>
+                                        <th class="text-right">Amount</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="incomesTableBody">
+                                    <!-- Dynamic income rows -->
+                                </tbody>
+                            </table>
+                            <div id="noIncomesMessage" class="empty-state hidden">
+                                <i class="fa-solid fa-box-open"></i>
+                                <p>No income records match your filter criteria.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+
+                <section id="pageCategories" class="page-view hidden fade-in-slide">
+                    <div class="section-card">
+                        <div class="section-header flex-mobile-wrap">
+                            <div>
+                                <h2><i class="fa-solid fa-tags"></i> Category Management</h2>
+                                <p class="section-sub">Create and customize expense and income categories</p>
+                            </div>
+                            <div class="flex-row-align mt-mobile-10">
+                                <div class="tab-toggle-sm mr-12">
+                                    <button id="catTabExpense" class="tab-toggle-btn active">Expense Categories</button>
+                                    <button id="catTabIncome" class="tab-toggle-btn">Income Categories</button>
+                                </div>
+                                <button id="openAddCategoryModalBtn" class="btn btn-primary">
+                                    <i class="fa-solid fa-plus"></i> Add Category
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="categoriesGrid" class="categories-grid">
+                           
+                        </div>
+                    </div>
+                </section>
+
+
+                <section id="pageBudgets" class="page-view hidden fade-in-slide">
+                    <div class="budget-summary-card stagger-item stagger-1">
+                        <div class="summary-item">
+                            <span class="summary-title">Total Monthly Budget</span>
+                            <h3 id="budgetTotalLimit">₹0.00</h3>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-item">
+                            <span class="summary-title">Spent This Month</span>
+                            <h3 id="budgetTotalSpent">₹0.00</h3>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-item">
+                            <span class="summary-title">Remaining Budget</span>
+                            <h3 id="budgetTotalRemaining" class="text-success">₹0.00</h3>
+                        </div>
+                    </div>
+
+                    <div class="section-card mt-20 stagger-item stagger-2">
+                        <div class="section-header flex-mobile-wrap">
+                            <div>
+                                <h2><i class="fa-solid fa-bullseye"></i> Category Budget Limits</h2>
+                                <p class="section-sub">Set monthly targets and monitor spending usage</p>
+                            </div>
+                            <div class="action-buttons-group mt-mobile-10">
+                                <button id="openSingleBudgetModalBtn" class="btn btn-primary">
+                                    <i class="fa-solid fa-plus-circle"></i> Set Category Budget
+                                </button>
+                                <button id="openBudgetModalBtn" class="btn btn-secondary">
+                                    <i class="fa-solid fa-sliders"></i> Edit All Limits
+                                </button>
+                            </div>
+                        </div>
+                        <div id="budgetsListGrid" class="budget-grid">
+                       
+                        </div>
+                    </div>
+                </section>
+
+
+                <section id="pageReports" class="page-view hidden fade-in-slide">
+                    <div class="section-card">
+                        <div class="section-header flex-mobile-wrap">
+                            <div>
+                                <h2><i class="fa-solid fa-chart-line"></i> Advanced Financial Reports</h2>
+                                <p class="section-sub">Analyze trends and export data spreadsheets</p>
+                            </div>
+                            <div class="action-buttons-group mt-mobile-10">
+                                <button id="exportExpenseCsvBtn" class="btn btn-primary">
+                                    <i class="fa-solid fa-file-csv"></i> Export Expenses (CSV)
+                                </button>
+                                <button id="exportIncomeCsvBtn" class="btn btn-success">
+                                    <i class="fa-solid fa-file-csv"></i> Export Income (CSV)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="charts-grid mt-16">
+                            <div class="chart-card stagger-item stagger-1">
+                                <div class="chart-header">
+                                    <h3><i class="fa-solid fa-chart-line"></i> Yearly Trend Comparison</h3>
+                                    <span class="badge">Income vs Expenses</span>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="reportYearlyChart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="chart-card stagger-item stagger-2">
+                                <div class="chart-header">
+                                    <h3><i class="fa-solid fa-chart-column"></i> Category Spend Comparison</h3>
+                                    <span class="badge">Expense Categories</span>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="reportCategoryChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-20 stagger-item stagger-3">
+                            <h3><i class="fa-solid fa-table"></i> Category Breakdown Summary</h3>
+                            <div class="table-responsive mt-12">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Type</th>
+                                            <th>Transactions Count</th>
+                                            <th class="text-right">Total Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="reportCategoryTableBody">
+                                     
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+              
+                <section id="pageSettings" class="page-view hidden fade-in-slide">
+                    <div class="settings-grid">
+                        <div class="section-card stagger-item stagger-1">
+                            <h2><i class="fa-solid fa-user-gear"></i> Account Profile</h2>
+                            <p class="section-sub mb-16">Update your personal account details</p>
+
+                            <form id="profileForm">
+                                <div class="form-group">
+                                    <label for="settingsName">Full Name</label>
+                                    <input type="text" id="settingsName" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="settingsEmail">Email Address</label>
+                                    <input type="email" id="settingsEmail" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Member Since</label>
+                                    <input type="text" id="settingsMemberSince" disabled class="disabled-input">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Profile</button>
+                            </form>
+                        </div>
+
+                        <div class="section-card stagger-item stagger-2">
+                            <h2><i class="fa-solid fa-sliders"></i> Preferences & System</h2>
+                            <p class="section-sub mb-16">Customize application settings</p>
+
+                            <div class="preference-item">
+                                <div>
+                                    <strong>Theme Mode</strong>
+                                    <p class="text-secondary">Switch between Light and Dark interface</p>
+                                </div>
+                                <button id="settingsThemeToggle" class="btn btn-outline">
+                                    <i class="fa-solid fa-moon"></i> Toggle Theme
+                                </button>
+                            </div>
+
+                            <div class="preference-item mt-20">
+                                <div>
+                                    <strong>Account Session</strong>
+                                    <p class="text-secondary">Log out of your SpendWise session</p>
+                                </div>
+                                <button id="settingsLogoutBtn" class="btn btn-outline btn-danger-text">
+                                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+
+  
+
+    <div id="expenseModal" class="modal-backdrop hidden">
+        <div class="modal-content fade-in-slide">
+            <div class="modal-header">
+                <h3 id="expenseModalTitle"><i class="fa-solid fa-plus-circle"></i> Add New Expense</h3>
+                <button class="modal-close" id="closeExpenseModalBtn">&times;</button>
+            </div>
+            <form id="expenseForm">
+                <input type="hidden" id="expenseIdInput">
+
+                <div class="form-group">
+                    <label for="expenseAmount"><i class="fa-solid fa-indian-rupee-sign"></i> Amount (₹)</label>
+                    <input type="number" id="expenseAmount" step="1" min="1" placeholder="₹0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="expenseCategory"><i class="fa-solid fa-tags"></i> Category</label>
+                    <select id="expenseCategory" class="form-select" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="expensePaymentMode"><i class="fa-solid fa-credit-card"></i> Payment Mode</label>
+                    <select id="expensePaymentMode" class="form-select">
+                        <option value="UPI">📱 UPI</option>
+                        <option value="Card">💳 Card</option>
+                        <option value="Net Banking">🏦 Net Banking</option>
+                        <option value="Cash">💵 Cash</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="expenseDate"><i class="fa-solid fa-calendar-days"></i> Date</label>
+                    <input type="date" id="expenseDate" required>
+                </div>
+
+                <div class="form-group flex-row-align">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="expenseIsRecurring">
+                        <span>🔁 Recurring Expense</span>
+                    </label>
+                    <select id="expenseFrequency" class="form-select form-select-sm">
+                        <option value="monthly">Monthly</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="daily">Daily</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="expenseTags"><i class="fa-solid fa-hashtag"></i> Tags (Comma-separated)</label>
+                    <input type="text" id="expenseTags" placeholder="e.g. urgent, reimbursable">
+                </div>
+
+                <div class="form-group">
+                    <label for="expenseNote"><i class="fa-solid fa-pen"></i> Description / Note</label>
+                    <input type="text" id="expenseNote" placeholder="e.g. Supermarket, Gas bill">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelExpenseModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Expense</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="incomeModal" class="modal-backdrop hidden">
+        <div class="modal-content fade-in-slide">
+            <div class="modal-header">
+                <h3 id="incomeModalTitle"><i class="fa-solid fa-sack-dollar"></i> Add New Income</h3>
+                <button class="modal-close" id="closeIncomeModalBtn">&times;</button>
+            </div>
+            <form id="incomeForm">
+                <input type="hidden" id="incomeIdInput">
+
+                <div class="form-group">
+                    <label for="incomeAmount"><i class="fa-solid fa-indian-rupee-sign"></i> Income Amount (₹)</label>
+                    <input type="number" id="incomeAmount" step="1" min="1" placeholder="₹0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="incomeCategory"><i class="fa-solid fa-sack-dollar"></i> Income Category</label>
+                    <select id="incomeCategory" class="form-select" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="incomePaymentMode"><i class="fa-solid fa-building-columns"></i> Payment / Deposit Mode</label>
+                    <select id="incomePaymentMode" class="form-select">
+                        <option value="Net Banking">🏦 Net Banking</option>
+                        <option value="UPI">📱 UPI</option>
+                        <option value="Cash">💵 Cash</option>
+                        <option value="Card">💳 Card</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="incomeDate"><i class="fa-solid fa-calendar-days"></i> Deposit Date</label>
+                    <input type="date" id="incomeDate" required>
+                </div>
+
+                <div class="form-group flex-row-align">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="incomeIsRecurring">
+                        <span>🔁 Recurring Income</span>
+                    </label>
+                    <select id="incomeFrequency" class="form-select form-select-sm">
+                        <option value="monthly">Monthly</option>
+                        <option value="weekly">Weekly</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="incomeTags"><i class="fa-solid fa-hashtag"></i> Tags (Comma-separated)</label>
+                    <input type="text" id="incomeTags" placeholder="e.g. salary, bonus, primary">
+                </div>
+
+                <div class="form-group">
+                    <label for="incomeNote"><i class="fa-solid fa-pen"></i> Source / Description</label>
+                    <input type="text" id="incomeNote" placeholder="e.g. Monthly Salary, Client Deposit">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelIncomeModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> Save Income</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="singleBudgetModal" class="modal-backdrop hidden">
+        <div class="modal-content fade-in-slide">
+            <div class="modal-header">
+                <h3 id="singleBudgetModalTitle"><i class="fa-solid fa-bullseye"></i> Set Category Budget</h3>
+                <button class="modal-close" id="closeSingleBudgetModalBtn">&times;</button>
+            </div>
+            <form id="singleBudgetForm">
+                <div class="form-group">
+                    <label for="singleBudgetCategory"><i class="fa-solid fa-tags"></i> Select Category</label>
+                    <select id="singleBudgetCategory" class="form-select" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="singleBudgetLimit"><i class="fa-solid fa-indian-rupee-sign"></i> Monthly Budget Limit (₹)</label>
+                    <input type="number" id="singleBudgetLimit" step="500" min="0" placeholder="e.g. ₹5,000" required>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelSingleBudgetModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Budget Limit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="categoryModal" class="modal-backdrop hidden">
+        <div class="modal-content fade-in-slide">
+            <div class="modal-header">
+                <h3 id="categoryModalTitle"><i class="fa-solid fa-folder-plus"></i> Add Custom Category</h3>
+                <button class="modal-close" id="closeCategoryModalBtn">&times;</button>
+            </div>
+            <form id="categoryForm">
+                <input type="hidden" id="categoryIdInput">
+
+                <div class="form-group">
+                    <label for="categoryTypeSelect"><i class="fa-solid fa-layer-group"></i> Category Type</label>
+                    <select id="categoryTypeSelect" class="form-select">
+                        <option value="expense">Expense Category</option>
+                        <option value="income">Income Category</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="categoryName">Category Name</label>
+                    <input type="text" id="categoryName" placeholder="e.g. Travel, Salary, Consulting" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="categoryIcon">Icon (Font Awesome Class)</label>
+                    <select id="categoryIcon" class="form-select">
+                        <option value="fa-tags">🏷️ Default Tag (fa-tags)</option>
+                        <option value="fa-sack-dollar">💰 Income (fa-sack-dollar)</option>
+                        <option value="fa-building-columns">🏦 Salary (fa-building-columns)</option>
+                        <option value="fa-plane">✈️ Travel (fa-plane)</option>
+                        <option value="fa-dumbbell">🏋️ Gym & Fitness (fa-dumbbell)</option>
+                        <option value="fa-graduation-cap">🎓 Education (fa-graduation-cap)</option>
+                        <option value="fa-gamepad">🎮 Gaming (fa-gamepad)</option>
+                        <option value="fa-gift">🎁 Gifts & Charity (fa-gift)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="categoryColor">Theme Color</label>
+                    <input type="color" id="categoryColor" value="#4f46e5">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelCategoryModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="budgetModal" class="modal-backdrop hidden">
+        <div class="modal-content fade-in-slide">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-sliders"></i> Edit All Category Budgets</h3>
+                <button class="modal-close" id="closeBudgetModalBtn">&times;</button>
+            </div>
+            <form id="budgetForm">
+                <div id="budgetInputsContainer"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelBudgetModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save All Limits</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="forgotPasswordModal" class="modal-backdrop hidden">
+        <div class="modal-content fade-in-slide">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-key"></i> Reset Your Password</h3>
+                <button class="modal-close" id="closeForgotModalBtn">&times;</button>
+            </div>
+
+            <form id="forgotPasswordForm">
+                <p class="text-secondary mb-16" style="font-size: 0.85rem;">
+                    Enter your registered email address below. We will issue a secure password reset token for your account.
+                </p>
+                <div class="form-group">
+                    <label for="forgotEmail"><i class="fa-solid fa-envelope"></i> Registered Email</label>
+                    <input type="email" id="forgotEmail" placeholder="name@example.com" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelForgotModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Reset Token</button>
+                </div>
+            </form>
+
+            <form id="resetPasswordForm" class="hidden">
+                <p class="text-secondary mb-16" style="font-size: 0.85rem;">
+                    Paste or verify your reset token and enter your new password below.
+                </p>
+                <div class="form-group">
+                    <label for="resetPasswordToken"><i class="fa-solid fa-shield-halved"></i> Reset Token</label>
+                    <input type="text" id="resetPasswordToken" placeholder="Reset token" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPasswordInput"><i class="fa-solid fa-lock"></i> New Password</label>
+                    <input type="password" id="newPasswordInput" placeholder="Minimum 6 characters" minlength="6" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success"><i class="fa-solid fa-check"></i> Reset Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/expenses.js"></script>
+    <script src="js/income.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/budgets.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

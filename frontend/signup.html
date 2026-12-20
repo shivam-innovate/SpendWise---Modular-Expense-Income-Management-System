@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SpendWise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card fade-in-slide">
+            <div class="auth-header">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <h2>SpendWise</h2>
+                <p>Expense & Income Management System</p>
+            </div>
+
+            <div class="auth-tabs">
+                <a href="login.html" class="auth-tab text-center">Log In</a>
+                <a href="signup.html" class="auth-tab active text-center">Sign Up</a>
+            </div>
+
+            <form id="standaloneSignupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="signupName"><i class="fa-solid fa-user"></i> Full Name</label>
+                    <input type="text" id="signupName" placeholder="Your Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="Your Email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="signupPassword" placeholder="Minimum 6 characters" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-user-plus"></i> Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            const form = document.getElementById('standaloneSignupForm');
+            if (form) {
+                form.addEventListener('submit', async(e) => {
+                    e.preventDefault();
+                    await handleSignup(
+                        document.getElementById('signupName').value.trim(),
+                        document.getElementById('signupEmail').value.trim(),
+                        document.getElementById('signupPassword').value
+                    );
+                    if (window.state.token) {
+                        window.location.href = 'index.html#dashboard';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Account Settings - SpendWise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+    <div id="toastContainer" class="toast-container"></div>
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-title">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>SpendWise</span>
+                </div>
+                <button id="closeSidebarMobileBtn" class="btn-icon mobile-only" title="Close Sidebar">&times;</button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+                <a href="expenses.html" class="nav-item"><i class="fa-solid fa-receipt"></i><span>Expenses</span></a>
+                <a href="income.html" class="nav-item"><i class="fa-solid fa-money-bill-trend-up"></i><span>Income</span></a>
+                <a href="categories.html" class="nav-item"><i class="fa-solid fa-tags"></i><span>Categories</span></a>
+                <a href="budgets.html" class="nav-item"><i class="fa-solid fa-bullseye"></i><span>Budgets</span></a>
+                <a href="reports.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>Reports & Export</span></a>
+                <a href="settings.html" class="nav-item active"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-chip">
+                    <div class="avatar" id="sidebarAvatar">D</div>
+                    <div class="user-chip-info">
+                        <span class="user-chip-name" id="sidebarUserName">User Profile</span>
+                        <span class="user-chip-role">Personal Account</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+       
+        <div class="main-wrapper">
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="mobileMenuBtn" class="btn-icon mobile-only" title="Toggle Sidebar"><i class="fa-solid fa-bars"></i></button>
+                    <h2>Account Settings</h2>
+                </div>
+
+                <div class="nav-search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="navSearchInput" placeholder="Search settings...">
+                </div>
+
+                <div class="header-right">
+                    <div class="notif-wrapper">
+                        <button id="notifBellBtn" class="theme-toggle" title="Budget Alerts">
+                            <i class="fa-solid fa-bell"></i>
+                            <span id="notifBadge" class="notif-badge hidden">0</span>
+                        </button>
+                        <div id="notifDropdown" class="notif-dropdown hidden">
+                            <div class="notif-header"><strong>Budget Alerts</strong></div>
+                            <div id="notifList" class="notif-list"><p class="text-secondary p-12">No budget alerts right now.</p></div>
+                        </div>
+                    </div>
+
+                    <button id="themeToggleBtn" class="theme-toggle" title="Toggle Light/Dark Mode">
+                        <i id="themeIcon" class="fa-solid fa-moon"></i>
+                    </button>
+                    <button id="headerLogoutBtn" class="btn btn-outline btn-sm hide-mobile">Logout</button>
+                </div>
+            </header>
+
+            <main class="page-content">
+                <div class="settings-grid">
+                    <div class="section-card stagger-item stagger-1">
+                        <h2><i class="fa-solid fa-user-gear"></i> Account Profile</h2>
+                        <p class="section-sub mb-16">Update your personal account details</p>
+                        
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label for="settingsName">Full Name</label>
+                                <input type="text" id="settingsName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="settingsEmail">Email Address</label>
+                                <input type="email" id="settingsEmail" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Member Since</label>
+                                <input type="text" id="settingsMemberSince" disabled class="disabled-input">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Profile</button>
+                        </form>
+                    </div>
+
+                    <div class="section-card stagger-item stagger-2">
+                        <h2><i class="fa-solid fa-sliders"></i> Preferences & System</h2>
+                        <p class="section-sub mb-16">Customize application settings</p>
+
+                        <div class="preference-item">
+                            <div>
+                                <strong>Theme Mode</strong>
+                                <p class="text-secondary">Switch between Light and Dark interface</p>
+                            </div>
+                            <button id="settingsThemeToggle" class="btn btn-outline">
+                                <i class="fa-solid fa-moon"></i> Toggle Theme
+                            </button>
+                        </div>
+
+                        <div class="preference-item mt-20">
+                            <div>
+                                <strong>Account Session</strong>
+                                <p class="text-secondary">Log out of your SpendWise session</p>
+                            </div>
+                            <button id="settingsLogoutBtn" class="btn btn-outline btn-danger-text">
+                                <i class="fa-solid fa-right-from-bracket"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/expenses.js"></script>
+    <script src="js/income.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/budgets.js"></script>
+    <script src="js/reports.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            initTheme();
+            setupEventListeners();
+            await ensureAuthenticated();
+            loadSettings();
+        });
+    </script>
+</body>
+</html>
